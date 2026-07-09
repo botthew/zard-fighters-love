@@ -14,7 +14,9 @@ Image Gen concepts → Review & refine loop → Approved reference → Aseprite 
 | 2. Refine | Chat iteration — "more warts", "bigger belly", etc. | New concept versions |
 | 3. Lock | Mark one concept `APPROVED` in this doc | Reference sheet |
 | 4. Pixel | Aseprite manual trace/redraw | `assets/sprites/*.png` + `.json` |
-| 5. Validate | Love2D sprite viewer (`V` from title) | Animation QA |
+| 5. Validate | `./tools/zf validate` + Love2D sprite viewer | Animation QA |
+
+**Factory CLI:** `./tools/zf concept <entity> <pose>` scaffolds slots. See [factory.md](factory.md).
 
 **Do not** run `tools/generate_sprites.lua` or commit placeholder sprites once real art begins for an entity. Placeholders exist only to unblock engine dev.
 

@@ -1,0 +1,191 @@
+#!/usr/bin/env bash
+# Zard Fighters asset factory CLI
+# Usage: ./tools/zf <command> [args]
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+# Tool discovery (macOS paths)
+LOVE="${LOVE_BIN:-$(command -v love 2>/dev/null || true)}"
+[[ -z "$LOVE" && -x "/Applications/love.app/Contents/MacOS/love" ]] && LOVE="/Applications/love.app/Contents/MacOS/love"
+ASEPRITE="${ASEPRITE_BIN:-$(command -v aseprite 2>/dev/null || true)}"
+[[ -z "$ASEPRITE" && -x "/Applications/Aseprite.app/Contents/MacOS/aseprite" ]] && ASEPRITE="/Applications/Aseprite.app/Contents/MacOS/aseprite"
+
+RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; NC='\033[0m'
+info() { echo -e "${GREEN}[zf]${NC} $*"; }
+warn() { echo -e "${YELLOW}[zf]${NC} $*"; }
+err()  { echo -e "${RED}[zf]${NC} $*" >&2; }
+
+cmd_help() {
+  cat <<'EOF'
+Zard Fighters Factory CLI
+
+  ./tools/zf <command>
+
+Commands:
+  help              Show this help
+  doctor            Check dev toolchain (love, aseprite, jq)
+  run               Run game (love .)
+  viewer            Run sprite viewer only
+  sprites           Generate placeholder sprites
+  export            Export all .ase/.aseprite from source/ to assets/sprites/
+  validate          Validate asset naming, JSON sheets, manifest
+  concept <entity> <pose>   Scaffold new concept version folder entry
+  manifest          Regenerate assets/manifest.json from disk
+  watch             Watch assets/sprites and re-validate on change
+  pack              Build distributable .love file
+
+Env overrides:
+  LOVE_BIN=...      Path to love binary
+  ASEPRITE_BIN=...  Path to aseprite binary
+
+Workflow:
+  1. zf concept mudbelly_toad idle     # scaffold concept
+  2. (image gen / refine in chat)
+  3. Aseprite → source/*.aseprite
+  4. zf export && zf validate
+  5. zf viewer                         # preview animations
+  6. zf run                            # play game
+EOF
+}
+
+cmd_doctor() {
+  info "Zard Fighters factory doctor"
+  echo "  Root: $ROOT"
+  local ok=0
+  if [[ -n "$LOVE" ]]; then echo -e "  love:     ${GREEN}OK${NC} ($LOVE)"; else echo -e "  love:     ${RED}MISSING${NC} — brew install love"; ok=1; fi
+  if [[ -n "$ASEPRITE" ]]; then echo -e "  aseprite: ${GREEN}OK${NC} ($ASEPRITE)"; else echo -e "  aseprite: ${YELLOW}optional${NC} — needed for zf export"; fi
+  if command -v jq >/dev/null; then echo -e "  jq:       ${GREEN}OK${NC}"; else echo -e "  jq:       ${RED}MISSING${NC}"; ok=1; fi
+  if command -v python3 >/dev/null; then echo -e "  python3:  ${GREEN}OK${NC}"; else echo -e "  python3:  ${RED}MISSING${NC}"; ok=1; fi
+  return $ok
+}
+
+cmd_run() {
+  cmd_doctor || true
+  [[ -z "$LOVE" ]] && { err "love not found"; exit 1; }
+  info "Running game..."
+  exec "$LOVE" "$ROOT"
+}
+
+cmd_viewer() {
+  [[ -z "$LOVE" ]] && { err "love not found"; exit 1; }
+  info "Opening sprite viewer..."
+  exec "$LOVE" "$ROOT" sprite_viewer
+}
+
+cmd_sprites() {
+  [[ -z "$LOVE" ]] && { err "love not found"; exit 1; }
+  info "Generating placeholder sprites..."
+  "$LOVE" "$ROOT" sprite_viewer <<<'g' 2>/dev/null || true
+  # Run generator via lua one-shot
+  python3 "$ROOT/tools/run_love_script.py" generate_sprites 2>/dev/null || {
+    warn "Falling back to love interactive — press G in sprite viewer"
+    "$LOVE" "$ROOT" sprite_viewer
+  }
+}
+
+cmd_export() {
+  mkdir -p "$ROOT/source/aseprite" "$ROOT/assets/sprites"
+  if [[ -z "$ASEPRITE" ]]; then
+    err "aseprite not found. Install Aseprite or set ASEPRITE_BIN."
+    err "Place .aseprite files in source/aseprite/ then re-run."
+    exit 1
+  fi
+  local count=0
+  shopt -s nullglob
+  for f in "$ROOT/source/aseprite"/*.aseprite "$ROOT/source/aseprite"/*.ase; do
+    local base
+    base="$(basename "$f")"
+    base="${base%.aseprite}"
+    base="${base%.ase}"
+    info "Exporting $base..."
+    # Options BEFORE file (Aseprite CLI requirement)
+    "$ASEPRITE" -b \
+      --split-tags \
+      --sheet-type horizontal \
+      --sheet "$ROOT/assets/sprites/${base}.png" \
+      --data "$ROOT/assets/sprites/${base}.json" \
+      --format json-hash \
+      --list-tags \
+      "$f"
+    count=$((count + 1))
+  done
+  if [[ $count -eq 0 ]]; then
+    warn "No .ase/.aseprite files in source/aseprite/"
+    warn "Add files there, then: ./tools/zf export"
+  else
+    info "Exported $count file(s). Run: ./tools/zf validate"
+  fi
+  cmd_manifest
+}
+
+cmd_validate() {
+  python3 "$ROOT/tools/validate_assets.py"
+}
+
+cmd_manifest() {
+  python3 "$ROOT/tools/validate_assets.py" --manifest-only
+}
+
+cmd_concept() {
+  local entity="${1:-}" pose="${2:-idle}"
+  [[ -z "$entity" ]] && { err "Usage: zf concept <entity> <pose>"; exit 1; }
+  local dir="$ROOT/concepts/$entity"
+  mkdir -p "$dir"
+  local n=1
+  while [[ -f "$dir/${pose}_v${n}.png" ]]; do n=$((n + 1)); done
+  local file="${pose}_v${n}.png"
+  touch "$dir/.gitkeep"
+  info "Scaffolded concept slot: concepts/$entity/$file"
+  info "Generate image → save there → update concepts/$entity/LOG.md"
+  if [[ ! -f "$dir/LOG.md" ]]; then
+    cat > "$dir/LOG.md" <<EOF
+# $entity — Concept Log
+
+| Version | File | Status | Notes |
+|---------|------|--------|-------|
+| v$n | \`$file\` | pending | |
+EOF
+  else
+    echo "| v$n | \`$file\` | pending | |" >> "$dir/LOG.md"
+  fi
+  echo "$dir/$file"
+}
+
+cmd_watch() {
+  info "Watching assets/sprites/ (Ctrl+C to stop)"
+  if command -v fswatch >/dev/null; then
+    fswatch -o "$ROOT/assets/sprites" "$ROOT/source/aseprite" | while read -r _; do
+      cmd_validate || true
+    done
+  else
+    warn "fswatch not installed (brew install fswatch). Polling every 5s..."
+    while true; do cmd_validate || true; sleep 5; done
+  fi
+}
+
+cmd_pack() {
+  local out="$ROOT/dist/zard-fighters.love"
+  mkdir -p "$ROOT/dist"
+  (cd "$ROOT" && zip -9 -r "$out" . \
+    -x "*.git*" -x "source/*" -x "concepts/*" -x "dist/*" -x "*.ase" -x "*.aseprite")
+  info "Packed: $out"
+}
+
+COMMAND="${1:-help}"
+shift || true
+case "$COMMAND" in
+  help|-h|--help) cmd_help ;;
+  doctor) cmd_doctor ;;
+  run) cmd_run ;;
+  viewer) cmd_viewer ;;
+  sprites) cmd_sprites ;;
+  export) cmd_export ;;
+  validate) cmd_validate ;;
+  manifest) cmd_manifest ;;
+  concept) cmd_concept "$@" ;;
+  watch) cmd_watch ;;
+  pack) cmd_pack ;;
+  *) err "Unknown command: $COMMAND"; cmd_help; exit 1 ;;
+esac

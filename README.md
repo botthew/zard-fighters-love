@@ -36,6 +36,18 @@ love . sprite_viewer
 
 See [Concept Art Workflow](docs/concept-art-workflow.md). Engine placeholders auto-generate on first run for dev only.
 
+## Asset Factory
+
+```bash
+./tools/zf doctor    # check toolchain
+./tools/zf validate  # manifest + asset checks
+make run             # play game (needs: brew install love)
+```
+
+Full factory docs: [docs/factory.md](docs/factory.md)
+
+Cursor agents: skill at `.cursor/skills/zard-asset-factory/`, subagent playbooks in `agents/`.
+
 ## Project Structure
 
 ```
@@ -75,3 +87,4 @@ Title → Create Wizard → Camp Hub → Loadout → Mission Board → Area 1 Co
 - [PRD (Love2D)](docs/prd-v2-love2d.md)
 - [Art Style Guide](docs/art-style-guide.md)
 - [Concept Art Workflow](docs/concept-art-workflow.md)
+- [Asset Factory](docs/factory.md)

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/validate-assets.sh",
+        "matcher": "Write|StrReplace"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": ".cursor/hooks/subagent-asset-followup.sh",
+        "matcher": "generalPurpose|explore"
+      }
+    ]
+  }
+}

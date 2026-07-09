@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-07-09T17:29:02.004400+00:00",
+  "project": "zard-fighters-love",
+  "pipeline": "concept \u2192 aseprite \u2192 export \u2192 validate \u2192 viewer",
+  "sprites": [],
+  "concepts": [
+    {
+      "entity": "mudbelly_toad",
+      "file": "concepts/mudbelly_toad/idle_v1.png",
+      "version": "idle_v1"
+    },
+    {
+      "entity": "mudbelly_toad",
+      "file": "concepts/mudbelly_toad/tongue_lash_v1.png",
+      "version": "tongue_lash_v1"
+    },
+    {
+      "entity": "wizard",
+      "file": "concepts/wizard/hunter_v1.png",
+      "version": "hunter_v1"
+    }
+  ],
+  "asepriteSources": [],
+  "requiredAnimations": {
+    "mudbelly_toad": [
+      "idle",
+      "tongue_windup",
+      "tongue_lash",
+      "hop_windup",
+      "hop_slam",
+      "wart_spit",
+      "croak_push",
+      "belly_inflate",
+      "bellyquake",
+      "flee_leap",
+      "defeated"
+    ],
+    "wizard": [
+      "idle",
+      "walk",
+      "cast",
+      "dodge"
+    ]
+  }
+}
