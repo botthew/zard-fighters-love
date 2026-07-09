@@ -75,14 +75,9 @@ cmd_viewer() {
 }
 
 cmd_sprites() {
-  [[ -z "$LOVE" ]] && { err "love not found"; exit 1; }
   info "Generating placeholder sprites..."
-  "$LOVE" "$ROOT" sprite_viewer <<<'g' 2>/dev/null || true
-  # Run generator via lua one-shot
-  python3 "$ROOT/tools/run_love_script.py" generate_sprites 2>/dev/null || {
-    warn "Falling back to love interactive — press G in sprite viewer"
-    "$LOVE" "$ROOT" sprite_viewer
-  }
+  python3 "$ROOT/tools/generate_sprites.py"
+  cmd_validate
 }
 
 cmd_export() {

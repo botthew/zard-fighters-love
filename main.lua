@@ -30,12 +30,9 @@ local function boot()
       love.graphics.setFont(Graphics.font)
     end
 
-    -- Generate sprites if missing
+    -- Generate sprites if missing (Python — no Love2D required)
     if not love.filesystem.getInfo("assets/sprites/mudbelly_idle.png") then
-      local ok, Generator = pcall(require, "tools.generate_sprites")
-      if ok then
-        Generator.generateAll()
-      end
+      os.execute('python3 "' .. love.filesystem.getSource() .. '/tools/generate_sprites.py"')
     end
 
     Assets.load()

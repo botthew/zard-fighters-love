@@ -59,7 +59,8 @@ def validate_sprites() -> list[str]:
                     # Basic sanity — don't fail on size mismatch for trimmed sheets
                     pass
         else:
-            warnings.append(f"Missing JSON sheet data for {name}")
+            if not name.startswith("icon_"):
+                warnings.append(f"Missing JSON sheet data for {name}")
 
     # Orphan JSON files
     for j in SPRITES.glob("*.json"):

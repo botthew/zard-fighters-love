@@ -1,8 +1,153 @@
 {
-  "generatedAt": "2026-07-09T17:29:02.004400+00:00",
+  "generatedAt": "2026-07-09T17:30:28.660128+00:00",
   "project": "zard-fighters-love",
   "pipeline": "concept \u2192 aseprite \u2192 export \u2192 validate \u2192 viewer",
-  "sprites": [],
+  "sprites": [
+    {
+      "id": "icon_fireball",
+      "path": "assets/sprites/icon_fireball.png",
+      "hasJson": false,
+      "bytes": 141
+    },
+    {
+      "id": "icon_frost",
+      "path": "assets/sprites/icon_frost.png",
+      "hasJson": false,
+      "bytes": 143
+    },
+    {
+      "id": "icon_mend",
+      "path": "assets/sprites/icon_mend.png",
+      "hasJson": false,
+      "bytes": 143
+    },
+    {
+      "id": "icon_mudbelly_hat",
+      "path": "assets/sprites/icon_mudbelly_hat.png",
+      "hasJson": false,
+      "bytes": 141
+    },
+    {
+      "id": "icon_toad_slime",
+      "path": "assets/sprites/icon_toad_slime.png",
+      "hasJson": false,
+      "bytes": 143
+    },
+    {
+      "id": "icon_twig_staff",
+      "path": "assets/sprites/icon_twig_staff.png",
+      "hasJson": false,
+      "bytes": 141
+    },
+    {
+      "id": "mudbelly_belly_inflate",
+      "path": "assets/sprites/mudbelly_belly_inflate.png",
+      "hasJson": true,
+      "bytes": 2424
+    },
+    {
+      "id": "mudbelly_bellyquake",
+      "path": "assets/sprites/mudbelly_bellyquake.png",
+      "hasJson": true,
+      "bytes": 3282
+    },
+    {
+      "id": "mudbelly_croak_push",
+      "path": "assets/sprites/mudbelly_croak_push.png",
+      "hasJson": true,
+      "bytes": 2795
+    },
+    {
+      "id": "mudbelly_defeated",
+      "path": "assets/sprites/mudbelly_defeated.png",
+      "hasJson": true,
+      "bytes": 1430
+    },
+    {
+      "id": "mudbelly_flee_leap",
+      "path": "assets/sprites/mudbelly_flee_leap.png",
+      "hasJson": true,
+      "bytes": 2131
+    },
+    {
+      "id": "mudbelly_hop_slam",
+      "path": "assets/sprites/mudbelly_hop_slam.png",
+      "hasJson": true,
+      "bytes": 2131
+    },
+    {
+      "id": "mudbelly_hop_windup",
+      "path": "assets/sprites/mudbelly_hop_windup.png",
+      "hasJson": true,
+      "bytes": 1667
+    },
+    {
+      "id": "mudbelly_idle",
+      "path": "assets/sprites/mudbelly_idle.png",
+      "hasJson": true,
+      "bytes": 2183
+    },
+    {
+      "id": "mudbelly_tongue_lash",
+      "path": "assets/sprites/mudbelly_tongue_lash.png",
+      "hasJson": true,
+      "bytes": 1718
+    },
+    {
+      "id": "mudbelly_tongue_windup",
+      "path": "assets/sprites/mudbelly_tongue_windup.png",
+      "hasJson": true,
+      "bytes": 1609
+    },
+    {
+      "id": "mudbelly_wart_spit",
+      "path": "assets/sprites/mudbelly_wart_spit.png",
+      "hasJson": true,
+      "bytes": 2183
+    },
+    {
+      "id": "projectile_bolt",
+      "path": "assets/sprites/projectile_bolt.png",
+      "hasJson": true,
+      "bytes": 113
+    },
+    {
+      "id": "projectile_fireball",
+      "path": "assets/sprites/projectile_fireball.png",
+      "hasJson": true,
+      "bytes": 143
+    },
+    {
+      "id": "projectile_poison",
+      "path": "assets/sprites/projectile_poison.png",
+      "hasJson": true,
+      "bytes": 135
+    },
+    {
+      "id": "wizard_cast",
+      "path": "assets/sprites/wizard_cast.png",
+      "hasJson": true,
+      "bytes": 486
+    },
+    {
+      "id": "wizard_dodge",
+      "path": "assets/sprites/wizard_dodge.png",
+      "hasJson": true,
+      "bytes": 678
+    },
+    {
+      "id": "wizard_idle",
+      "path": "assets/sprites/wizard_idle.png",
+      "hasJson": true,
+      "bytes": 486
+    },
+    {
+      "id": "wizard_walk",
+      "path": "assets/sprites/wizard_walk.png",
+      "hasJson": true,
+      "bytes": 769
+    }
+  ],
   "concepts": [
     {
       "entity": "mudbelly_toad",

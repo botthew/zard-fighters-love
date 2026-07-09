@@ -1,0 +1,45 @@
+{
+  "frames": {
+    "frame_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "duration": 100
+    },
+    "frame_1": {
+      "frame": {
+        "x": 96,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "duration": 100
+    },
+    "frame_2": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 96,
+        "h": 80
+      },
+      "duration": 100
+    }
+  },
+  "meta": {
+    "size": {
+      "w": 288,
+      "h": 80
+    },
+    "frameTags": [
+      {
+        "name": "hop_windup",
+        "from": 0,
+        "to": 2,
+        "direction": "forward"
+      }
+    ]
+  }
+}
