@@ -1,0 +1,5 @@
+*.love
+.DS_Store
+
+# Concept art is source material — keep in repo
+# concepts/ is intentionally tracked
