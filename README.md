@@ -2,6 +2,8 @@
 
 Desktop-native real-time twin-stick wizard monster-hunting game.
 
+**Repo:** https://github.com/botthew/zard-fighters-love
+
 ## Requirements
 
 - [Love2D 11.5+](https://love2d.org/)
